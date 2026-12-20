@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Árbol de la clase · Christmas Tree Classroom</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/tree.css}">
+    <script type="module" th:src="@{/js/tree.js}"></script>
+</head>
+<body class="page-tree" th:attr="data-config=${configJson}">
+
+<header class="tree-header">
+    <h1>Árbol de Navidad de la clase</h1>
+    <p class="join">Participa en <strong th:text="${joinUrl}">http://localhost:8080</strong></p>
+</header>
+
+<main class="tree-layout">
+    <div class="tree-stage" id="tree-stage">
+        <svg id="tree" role="img" aria-label="Árbol de Navidad de la clase"></svg>
+        <p class="empty-hint muted" id="empty-hint" th:hidden="${total > 0}">Todavía no hay adornos. ¡Sed los primeros!</p>
+        <div class="bubble" id="bubble" hidden>
+            <p class="bubble-name" id="bubble-name"></p>
+            <p class="bubble-message" id="bubble-message"></p>
+            <p class="bubble-author muted" id="bubble-author"></p>
+        </div>
+    </div>
+
+    <aside class="tree-panel">
+        <dl class="stats">
+            <div><dt>Adornos</dt><dd id="stat-total" th:text="${total}">0</dd></div>
+            <div><dt>Participantes</dt><dd id="stat-participants">0</dd></div>
+            <div class="wide"><dt>Último</dt><dd id="stat-last">—</dd></div>
+        </dl>
+
+        <h2 class="feed-title">Últimos adornos</h2>
+        <ol class="feed" id="feed"></ol>
+
+        <div class="panel-foot">
+            <span class="status" id="status" data-status="connecting"><span class="status-dot"></span><span class="status-label">Conectando…</span></span>
+            <span class="muted" id="connections"></span>
+        </div>
+    </aside>
+</main>
+
+<nav class="controls" aria-label="Controles">
+    <button type="button" class="btn" id="btn-fullscreen" title="Pantalla completa (F)">Pantalla completa</button>
+    <button type="button" class="btn" id="btn-teacher" title="Panel del profesor">Profesor</button>
+</nav>
+
+<dialog class="dialog" id="teacher-dialog" aria-labelledby="teacher-title">
+    <form method="dialog" class="dialog-close-form"><button class="btn" aria-label="Cerrar">✕</button></form>
+    <h2 id="teacher-title">Vaciar el árbol</h2>
+    <p class="muted">Retira todos los adornos de todas las pantallas. Requiere la contraseña del profesor.</p>
+
+    <div id="reset-step-password" class="dialog-step">
+        <label for="teacher-password">Contraseña del profesor</label>
+        <input type="password" id="teacher-password" class="input" autocomplete="current-password">
+        <button type="button" class="btn btn-danger" id="btn-reset-start">Continuar</button>
+    </div>
+
+    <div id="reset-step-confirm" class="dialog-step" hidden>
+        <p class="confirm-text" id="confirm-text">¿Seguro?</p>
+        <div class="dialog-actions">
+            <button type="button" class="btn" id="btn-reset-cancel">Cancelar</button>
+            <button type="button" class="btn btn-danger" id="btn-reset-confirm">Sí, vaciar el árbol</button>
+        </div>
+    </div>
+    <p class="dialog-feedback" id="reset-feedback" role="status" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

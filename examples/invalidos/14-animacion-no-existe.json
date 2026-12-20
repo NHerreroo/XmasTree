@@ -1,0 +1,8 @@
+{
+  "nombre": "Bola",
+  "tipo": "bola",
+  "color": "#ff0000",
+  "tamano": 40,
+  "animacion": "volar",
+  "brillo": "si"
+}

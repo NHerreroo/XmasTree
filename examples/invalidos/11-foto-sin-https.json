@@ -1,0 +1,7 @@
+{
+  "nombre": "Foto",
+  "tipo": "marco",
+  "color": "#c62828",
+  "tamano": 50,
+  "foto": "http://ejemplo.com/foto.jpg"
+}

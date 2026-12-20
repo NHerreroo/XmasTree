@@ -1,0 +1,9 @@
+{
+  "nombre": "Señor Nieves",
+  "tipo": "muneco",
+  "color": "#ffffff",
+  "tamano": 55,
+  "colorSecundario": "#2e7d32",
+  "emoji": "🎩",
+  "pegatinas": ["❄️", "⭐"]
+}

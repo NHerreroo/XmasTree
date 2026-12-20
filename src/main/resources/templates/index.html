@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Decora el árbol · Christmas Tree Classroom</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/student.css}">
+    <script type="module" th:src="@{/js/student.js}"></script>
+</head>
+<body th:attr="data-config=${configJson}">
+
+<header class="page-header">
+    <div>
+        <h1>¡Decora el árbol de Navidad de la clase!</h1>
+        <p class="muted">Escribe tu adorno en JSON y pulsa «Añadir al árbol».</p>
+    </div>
+    <a class="btn" th:href="@{/tree}" target="_blank" rel="noopener">Ver el árbol →</a>
+</header>
+
+<main class="layout">
+    <!-- ======================= Formulario ======================= -->
+    <section class="card form" aria-label="Crea tu adorno">
+        <label class="label" for="student-name">Tu nombre</label>
+        <input id="student-name" class="input" type="text" autocomplete="given-name"
+               placeholder="Por ejemplo: Laura" th:maxlength="${config.alumnoMax()}">
+
+        <div class="editor-head">
+            <label class="label" for="json-input">Tu adorno en JSON</label>
+            <div class="toolbar">
+                <button type="button" class="btn" id="btn-example" title="Pulsa varias veces para ver ejemplos distintos">Cargar ejemplo</button>
+                <button type="button" class="btn" id="btn-format">Formatear</button>
+                <button type="button" class="btn" id="btn-validate">Validar</button>
+            </div>
+        </div>
+
+        <div class="editor">
+            <pre class="editor-gutter" id="gutter" aria-hidden="true">1</pre>
+            <textarea id="json-input" class="editor-text" spellcheck="false" autocapitalize="off"
+                      autocomplete="off" wrap="off" aria-describedby="editor-status"
+                      placeholder='{&#10;  "nombre": "Mi bola navideña",&#10;  "tipo": "bola",&#10;  "color": "#ff0000",&#10;  "tamano": 40&#10;}'></textarea>
+        </div>
+        <p class="editor-status" id="editor-status" data-state="empty">Escribe tu JSON o pulsa «Cargar ejemplo». Ctrl + Enter lo envía.</p>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+
+        <button type="button" class="btn btn-primary btn-submit" id="btn-submit">
+            <span class="btn-text">Añadir al árbol</span>
+        </button>
+    </section>
+
+    <!-- ======================= Lateral ======================= -->
+    <aside class="side">
+        <section class="card preview" aria-labelledby="preview-title">
+            <h2 id="preview-title">Vista previa</h2>
+            <div class="preview-stage">
+                <svg id="preview" viewBox="-60 -60 120 120" role="img" aria-label="Vista previa del adorno"></svg>
+            </div>
+            <p class="preview-name" id="preview-name">Tu adorno aparecerá aquí</p>
+            <p class="preview-message muted" id="preview-message"></p>
+            <ul class="checks" id="checks" aria-label="Comprobación de los campos"></ul>
+        </section>
+
+        <section class="card mini" aria-labelledby="mini-title">
+            <div class="row">
+                <h2 id="mini-title">El árbol de la clase</h2>
+                <span class="status" id="status" data-status="connecting"><span class="status-dot"></span><span class="status-label">Conectando…</span></span>
+            </div>
+            <div class="mini-stage"><svg id="mini-tree" role="img" aria-label="Árbol de la clase en directo"></svg></div>
+            <p class="mini-stats muted">
+                <span><strong id="stat-total" th:text="${total}">0</strong> adornos</span> ·
+                <span><strong id="stat-participants">0</strong> participantes</span> ·
+                <span>último: <strong id="stat-last">—</strong></span>
+            </p>
+        </section>
+    </aside>
+
+    <!-- ======================= Referencia ======================= -->
+    <section class="card reference" aria-labelledby="ref-title">
+        <h2 id="ref-title">Campos del JSON</h2>
+        <p class="muted">Los cuatro primeros son obligatorios; el resto, opcionales. Los textos van entre comillas dobles; los números, <code>true</code>/<code>false</code> y las listas, sin comillas.</p>
+        <table>
+            <thead><tr><th>Campo</th><th>Valor</th><th>Ejemplo</th></tr></thead>
+            <tbody>
+            <tr class="req"><td><code>nombre</code></td><td>Texto, máx. <span th:text="${config.nombreMax()}">30</span> caracteres</td><td><code>"Mi bola"</code></td></tr>
+            <tr class="req"><td><code>tipo</code></td><td th:text="${#strings.listJoin(config.tipos().![codigo()], ', ')}">bola, estrella…</td><td><code>"muneco"</code></td></tr>
+            <tr class="req"><td><code>color</code></td><td>Color hexadecimal</td><td><code>"#c62828"</code></td></tr>
+            <tr class="req"><td><code>tamano</code></td><td>Entero entre <span th:text="${config.tamanoMin()}">20</span> y <span th:text="${config.tamanoMax()}">70</span></td><td><code>45</code></td></tr>
+            <tr><td><code>mensaje</code></td><td>Texto, máx. <span th:text="${config.mensajeMax()}">40</span> caracteres</td><td><code>"Bon Nadal!"</code></td></tr>
+            <tr><td><code>colorSecundario</code></td><td>Color del patrón, lazo, cinta o bufanda</td><td><code>"#ffffff"</code></td></tr>
+            <tr><td><code>colorBorde</code></td><td>Color del contorno</td><td><code>"#000000"</code></td></tr>
+            <tr><td><code>patron</code></td><td th:text="${#strings.listJoin(config.patrones(), ', ')}">liso, rayas…</td><td><code>"puntos"</code></td></tr>
+            <tr><td><code>foto</code></td><td>Enlace <code>https://</code> a una imagen (se recorta con la forma del adorno)</td><td><code>"https://picsum.photos/seed/gato/300"</code></td></tr>
+            <tr><td><code>forma</code></td><td>Solo con <code>"tipo": "marco"</code>: <span th:text="${#strings.listJoin(config.formas(), ', ')}">redonda…</span></td><td><code>"corazon"</code></td></tr>
+            <tr><td><code>emoji</code></td><td>Un emoji encima del adorno</td><td><code>"🎅"</code></td></tr>
+            <tr><td><code>letras</code></td><td>1 a 3 letras o números</td><td><code>"2ºB"</code></td></tr>
+            <tr><td><code>pegatinas</code></td><td>Lista de hasta <span th:text="${config.pegatinasMax()}">3</span> emojis alrededor</td><td><code>["⭐", "🎄"]</code></td></tr>
+            <tr><td><code>brillo</code></td><td><code>true</code> o <code>false</code></td><td><code>true</code></td></tr>
+            <tr><td><code>animacion</code></td><td th:text="${#strings.listJoin(config.animaciones(), ', ')}">ninguna, girar…</td><td><code>"latir"</code></td></tr>
+            <tr><td><code>rotacion</code></td><td>Grados, entero entre <span th:text="${config.rotacionMin()}">-45</span> y <span th:text="${config.rotacionMax()}">45</span></td><td><code>-15</code></td></tr>
+            <tr><td><code>opacidad</code></td><td>Número entre 0.3 y 1.0</td><td><code>0.8</code></td></tr>
+            <tr><td><code>posicion</code></td><td>Zona del árbol: <span th:text="${#strings.listJoin(config.posiciones(), ', ')}">auto…</span></td><td><code>"arriba"</code></td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

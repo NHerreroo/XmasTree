@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Christmas Tree Classroom · estilos base (diseño claro y minimalista)
+   ========================================================================== */
+
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --border: #e2e6e2;
+  --text: #1f2a24;
+  --text-soft: #5f6b64;
+  --green: #2f7d4f;
+  --green-dark: #24633e;
+  --green-soft: #e8f3ec;
+  --red: #c0392b;
+  --red-soft: #fdeceb;
+  --amber-soft: #fff6df;
+  --radius: 10px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+code, kbd {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--green);
+}
+
+.muted {
+  color: var(--text-soft);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* ---------------------------------------------------------------- botones */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 500 0.92rem var(--font);
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #c5ccc6;
+  background: #fafbfa;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.btn-danger {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #a93226;
+}
+
+/* ---------------------------------------------------------------- campos */
+
+.input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 1rem var(--font);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.input:focus {
+  border-color: var(--green);
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- estado de conexión */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4a72c;
+}
+
+.status[data-status='online'] .status-dot { background: #2e9e5b; }
+.status[data-status='offline'] .status-dot { background: var(--red); }
+
+/* ==========================================================================
+   Árbol y adornos (SVG)
+   ========================================================================== */
+
+.tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tree-ground { fill: #e4e9e4; }
+.tree-trunk { fill: #8d6e63; }
+.tree-star { fill: #f2c14e; stroke: #f2c14e; stroke-width: 4; }
+
+.ornament {
+  cursor: pointer;
+}
+
+.ornament.is-new {
+  animation: fade-in 0.4s ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.orn-emoji,
+.orn-letters {
+  font-family: var(--font);
+  pointer-events: none;
+}
+
+.orn-letters {
+  paint-order: stroke;
+}
+
+/* Animaciones que elige el alumno en el campo "animacion" */
+.ornament-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-balancear { transform-origin: 50% 0; animation: anim-swing 2.4s ease-in-out infinite alternate; }
+.anim-girar     { animation: anim-spin 6s linear infinite; }
+.anim-parpadear { animation: anim-blink 1.2s ease-in-out infinite; }
+.anim-latir     { animation: anim-beat 1s ease-in-out infinite; }
+.anim-saltar    { animation: anim-hop 1.4s ease-in-out infinite; }
+
+@keyframes anim-swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes anim-spin  { to { transform: rotate(360deg); } }
+@keyframes anim-blink { 50% { opacity: 0.25; } }
+@keyframes anim-beat  { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.15); } 60% { transform: scale(0.97); } }
+@keyframes anim-hop   { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%); } 60% { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament-anim { animation: none !important; }
+}

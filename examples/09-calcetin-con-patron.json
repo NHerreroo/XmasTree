@@ -1,0 +1,10 @@
+{
+  "nombre": "Calcetín de regalos",
+  "tipo": "calcetin",
+  "color": "#2e7d32",
+  "tamano": 50,
+  "patron": "cuadros",
+  "colorSecundario": "#c62828",
+  "letras": "ANA",
+  "animacion": "balancear"
+}

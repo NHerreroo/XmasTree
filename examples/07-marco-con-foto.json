@@ -1,0 +1,9 @@
+{
+  "nombre": "Foto de la clase",
+  "tipo": "marco",
+  "color": "#c62828",
+  "tamano": 60,
+  "forma": "corazon",
+  "foto": "https://picsum.photos/seed/navidad/300",
+  "mensaje": "¡Nuestra clase!"
+}

@@ -1,0 +1,19 @@
+{
+  "nombre": "El adorno total",
+  "tipo": "bola",
+  "color": "#00897b",
+  "tamano": 65,
+  "mensaje": "Feliz Navidad, 2º B",
+  "colorSecundario": "#ffffff",
+  "colorBorde": "#004d40",
+  "patron": "zigzag",
+  "foto": "https://picsum.photos/seed/invierno/300",
+  "emoji": "🎄",
+  "letras": "2ºB",
+  "pegatinas": ["⭐", "🎁", "🔔"],
+  "brillo": true,
+  "animacion": "balancear",
+  "rotacion": 10,
+  "opacidad": 1,
+  "posicion": "centro"
+}
